@@ -1,0 +1,6 @@
+{
+  "name": "Lasak Chat",
+  "description": "Platform live streaming dan komunikasi sosial real-time dengan mode Free & Lock, pembayaran QRIS langsung ke host, upgrade Premium, dan panel admin.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

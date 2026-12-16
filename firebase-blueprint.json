@@ -1,0 +1,431 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Public user profile and status without PII",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "uniqueId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "username": { "type": "string" },
+        "bio": { "type": "string" },
+        "photoUrl": { "type": "string" },
+        "status": { "type": "string", "enum": ["ACTIVE", "SUSPENDED", "BANNED"] },
+        "premiumActive": { "type": "boolean" },
+        "premiumExpiresAtEpochMs": { "type": "integer" },
+        "profileAccent": { "type": "string" },
+        "customBadge": { "type": "string" },
+        "followersCount": { "type": "integer" },
+        "followingCount": { "type": "integer" },
+        "followingIds": { "type": "array" },
+        "blockedUserIds": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "uniqueId", "displayName", "username", "status", "premiumActive", "createdAt", "updatedAt"]
+    },
+    "UserPrivateSecurity": {
+      "title": "UserPrivateSecurity",
+      "description": "Isolated PII and security metadata for user account",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "deviceFingerprint": { "type": "string" },
+        "ipAddress": { "type": "string" },
+        "recoveryNote": { "type": "string" },
+        "lastLoginAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "deviceFingerprint", "updatedAt"]
+    },
+    "UserDevice": {
+      "title": "UserDevice",
+      "description": "Device fingerprint tracking and multi-account limit enforcement",
+      "type": "object",
+      "properties": {
+        "deviceFingerprint": { "type": "string" },
+        "modelName": { "type": "string" },
+        "osVersion": { "type": "string" },
+        "ipHash": { "type": "string" },
+        "accountUids": { "type": "array" },
+        "accountCount": { "type": "integer" },
+        "restricted": { "type": "boolean" },
+        "restrictionReason": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["deviceFingerprint", "accountUids", "accountCount", "restricted", "createdAt", "updatedAt"]
+    },
+    "UserRole": {
+      "title": "UserRole",
+      "description": "Backend role assignment for users, hosts, and verified admin",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "role": { "type": "string", "enum": ["USER", "HOST", "ADMIN"] },
+        "email": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "role", "updatedAt"]
+    },
+    "LiveSession": {
+      "title": "LiveSession",
+      "description": "Live broadcast session supporting FREE and LOCK modes",
+      "type": "object",
+      "properties": {
+        "hostId": { "type": "string" },
+        "hostUniqueId": { "type": "string" },
+        "hostName": { "type": "string" },
+        "hostUsername": { "type": "string" },
+        "hostPhotoUrl": { "type": "string" },
+        "hostPremiumActive": { "type": "boolean" },
+        "title": { "type": "string" },
+        "category": { "type": "string" },
+        "mode": { "type": "string", "enum": ["FREE", "LOCK"] },
+        "status": { "type": "string", "enum": ["LIVE", "ENDED"] },
+        "freeDurationMinutes": { "type": "integer" },
+        "freeStartedAtEpochMs": { "type": "integer" },
+        "lockPrice": { "type": "integer" },
+        "lockDurationMinutes": { "type": "integer" },
+        "qrisImageBase64": { "type": "string" },
+        "qrisPaymentInfo": { "type": "string" },
+        "viewerCount": { "type": "integer" },
+        "privateSession": { "type": "boolean" },
+        "micEnabled": { "type": "boolean" },
+        "cameraFront": { "type": "boolean" },
+        "mutedUserIds": { "type": "array" },
+        "blockedUserIds": { "type": "array" },
+        "endedByAdmin": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["hostId", "hostName", "hostUsername", "title", "mode", "status", "viewerCount", "createdAt", "updatedAt"]
+    },
+    "LiveFrame": {
+      "title": "LiveFrame",
+      "description": "Real-time compressed camera frame relay for multi-user live viewing",
+      "type": "object",
+      "properties": {
+        "sessionId": { "type": "string" },
+        "hostId": { "type": "string" },
+        "frameBase64": { "type": "string" },
+        "seq": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["sessionId", "hostId", "frameBase64", "seq", "updatedAt"]
+    },
+    "LiveViewer": {
+      "title": "LiveViewer",
+      "description": "Real-time viewer presence and moderation state per session",
+      "type": "object",
+      "properties": {
+        "sessionId": { "type": "string" },
+        "hostId": { "type": "string" },
+        "userId": { "type": "string" },
+        "username": { "type": "string" },
+        "displayName": { "type": "string" },
+        "photoUrl": { "type": "string" },
+        "premiumActive": { "type": "boolean" },
+        "muted": { "type": "boolean" },
+        "blocked": { "type": "boolean" },
+        "active": { "type": "boolean" },
+        "joinedAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["sessionId", "hostId", "userId", "username", "active", "joinedAt", "updatedAt"]
+    },
+    "LiveComment": {
+      "title": "LiveComment",
+      "description": "Real-time live chat comments, replies, and join notices",
+      "type": "object",
+      "properties": {
+        "sessionId": { "type": "string" },
+        "userId": { "type": "string" },
+        "username": { "type": "string" },
+        "userPhotoUrl": { "type": "string" },
+        "premiumActive": { "type": "boolean" },
+        "text": { "type": "string" },
+        "replyToId": { "type": "string" },
+        "replyToUsername": { "type": "string" },
+        "replyToText": { "type": "string" },
+        "type": { "type": "string", "enum": ["COMMENT", "JOIN", "SYSTEM"] },
+        "deleted": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["sessionId", "userId", "username", "text", "type", "deleted", "createdAt"]
+    },
+    "LiveAccess": {
+      "title": "LiveAccess",
+      "description": "Host-verified timed access grant for LOCK live sessions",
+      "type": "object",
+      "properties": {
+        "sessionId": { "type": "string" },
+        "hostId": { "type": "string" },
+        "viewerId": { "type": "string" },
+        "status": { "type": "string", "enum": ["APPROVED", "REVOKED", "EXPIRED"] },
+        "durationMinutes": { "type": "integer" },
+        "expiresAtEpochMs": { "type": "integer" },
+        "paymentRequestId": { "type": "string" },
+        "grantedAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["sessionId", "hostId", "viewerId", "status", "durationMinutes", "expiresAtEpochMs", "grantedAt", "updatedAt"]
+    },
+    "HostQris": {
+      "title": "HostQris",
+      "description": "Personal QRIS configuration owned by each host",
+      "type": "object",
+      "properties": {
+        "hostId": { "type": "string" },
+        "qrisImageBase64": { "type": "string" },
+        "merchantName": { "type": "string" },
+        "paymentNote": { "type": "string" },
+        "defaultPrice": { "type": "integer" },
+        "defaultDurationMinutes": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["hostId", "qrisImageBase64", "merchantName", "defaultPrice", "defaultDurationMinutes", "updatedAt"]
+    },
+    "PaymentRequest": {
+      "title": "PaymentRequest",
+      "description": "Manual QRIS payment proof submissions for LOCK lives and Premium upgrades",
+      "type": "object",
+      "properties": {
+        "type": { "type": "string", "enum": ["LIVE_ACCESS", "PREMIUM"] },
+        "userId": { "type": "string" },
+        "username": { "type": "string" },
+        "userDisplayName": { "type": "string" },
+        "hostId": { "type": "string" },
+        "sessionId": { "type": "string" },
+        "planId": { "type": "string" },
+        "planName": { "type": "string" },
+        "amount": { "type": "integer" },
+        "durationMinutes": { "type": "integer" },
+        "durationDays": { "type": "integer" },
+        "proofImageBase64": { "type": "string" },
+        "senderNote": { "type": "string" },
+        "status": { "type": "string", "enum": ["PENDING", "APPROVED", "REJECTED"] },
+        "rejectionReason": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["type", "userId", "username", "hostId", "amount", "proofImageBase64", "status", "createdAt", "updatedAt"]
+    },
+    "PremiumPlan": {
+      "title": "PremiumPlan",
+      "description": "Admin-managed Premium subscription plans",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "price": { "type": "integer" },
+        "durationDays": { "type": "integer" },
+        "description": { "type": "string" },
+        "badgeLabel": { "type": "string" },
+        "active": { "type": "boolean" },
+        "sortOrder": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "price", "durationDays", "active", "updatedAt"]
+    },
+    "PremiumSubscription": {
+      "title": "PremiumSubscription",
+      "description": "Verified active Premium subscription record",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "planId": { "type": "string" },
+        "planName": { "type": "string" },
+        "status": { "type": "string", "enum": ["ACTIVE", "EXPIRED", "REVOKED"] },
+        "startedAtEpochMs": { "type": "integer" },
+        "expiresAtEpochMs": { "type": "integer" },
+        "paymentRequestId": { "type": "string" },
+        "approvedBy": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "planId", "planName", "status", "startedAtEpochMs", "expiresAtEpochMs", "updatedAt"]
+    },
+    "AdminSettings": {
+      "title": "AdminSettings",
+      "description": "Global application configuration and official Admin Premium QRIS",
+      "type": "object",
+      "properties": {
+        "appName": { "type": "string" },
+        "announcement": { "type": "string" },
+        "policyText": { "type": "string" },
+        "bannerTitle": { "type": "string" },
+        "premiumQrisBase64": { "type": "string" },
+        "premiumQrisNote": { "type": "string" },
+        "maxAccountsPerDevice": { "type": "integer" },
+        "publicConfig": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["appName", "maxAccountsPerDevice", "publicConfig", "updatedAt"]
+    },
+    "Report": {
+      "title": "Report",
+      "description": "Abuse reports filed by users or hosts",
+      "type": "object",
+      "properties": {
+        "reporterId": { "type": "string" },
+        "reporterUsername": { "type": "string" },
+        "targetType": { "type": "string", "enum": ["LIVE", "USER", "COMMENT"] },
+        "targetId": { "type": "string" },
+        "targetName": { "type": "string" },
+        "sessionId": { "type": "string" },
+        "reason": { "type": "string" },
+        "details": { "type": "string" },
+        "status": { "type": "string", "enum": ["OPEN", "RESOLVED", "DISMISSED"] },
+        "adminNote": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reporterId", "targetType", "targetId", "reason", "status", "createdAt", "updatedAt"]
+    },
+    "Appeal": {
+      "title": "Appeal",
+      "description": "Ban appeals and account recovery tickets submitted via Help Center",
+      "type": "object",
+      "properties": {
+        "ticketNumber": { "type": "string" },
+        "userId": { "type": "string" },
+        "accountIdInput": { "type": "string" },
+        "usernameInput": { "type": "string" },
+        "deviceFingerprint": { "type": "string" },
+        "reason": { "type": "string" },
+        "evidenceImageBase64": { "type": "string" },
+        "status": { "type": "string", "enum": ["PENDING", "REVIEWING", "APPROVED", "REJECTED"] },
+        "adminNote": { "type": "string" },
+        "appealType": { "type": "string", "enum": ["BAN_APPEAL", "ACCOUNT_RECOVERY"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ticketNumber", "userId", "accountIdInput", "usernameInput", "reason", "status", "appealType", "createdAt", "updatedAt"]
+    },
+    "DeviceRestriction": {
+      "title": "DeviceRestriction",
+      "description": "Device locks triggered by account limit or abuse detection",
+      "type": "object",
+      "properties": {
+        "deviceFingerprint": { "type": "string" },
+        "reason": { "type": "string" },
+        "status": { "type": "string", "enum": ["RESTRICTED", "LIFTED"] },
+        "accountCountAtTrigger": { "type": "integer" },
+        "triggeredByUid": { "type": "string" },
+        "liftedBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["deviceFingerprint", "reason", "status", "accountCountAtTrigger", "triggeredByUid", "createdAt", "updatedAt"]
+    },
+    "NotificationItem": {
+      "title": "NotificationItem",
+      "description": "User inbox notifications",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "message": { "type": "string" },
+        "type": { "type": "string", "enum": ["PAYMENT", "FOLLOW", "SYSTEM", "APPEAL", "SECURITY"] },
+        "relatedId": { "type": "string" },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "message", "type", "read", "createdAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Immutable log of every administrator action",
+      "type": "object",
+      "properties": {
+        "adminId": { "type": "string" },
+        "adminEmail": { "type": "string" },
+        "action": { "type": "string" },
+        "targetType": { "type": "string" },
+        "targetId": { "type": "string" },
+        "details": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["adminId", "adminEmail", "action", "targetType", "targetId", "details", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Public user profiles"
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivateSecurity" },
+      "description": "Private PII and security details"
+    },
+    "/user_devices/{deviceId}": {
+      "schema": { "$ref": "#/entities/UserDevice" },
+      "description": "Registered devices and account count slots"
+    },
+    "/user_roles/{userId}": {
+      "schema": { "$ref": "#/entities/UserRole" },
+      "description": "Role authorization records"
+    },
+    "/live_sessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/LiveSession" },
+      "description": "Active and past live streams"
+    },
+    "/live_frames/{sessionId}": {
+      "schema": { "$ref": "#/entities/LiveFrame" },
+      "description": "Real-time compressed video frame relay"
+    },
+    "/live_viewers/{viewerDocId}": {
+      "schema": { "$ref": "#/entities/LiveViewer" },
+      "description": "Active viewers in live sessions"
+    },
+    "/live_comments/{commentId}": {
+      "schema": { "$ref": "#/entities/LiveComment" },
+      "description": "Real-time comments in live sessions"
+    },
+    "/live_access/{accessId}": {
+      "schema": { "$ref": "#/entities/LiveAccess" },
+      "description": "Verified LOCK live viewing permissions"
+    },
+    "/host_qris/{hostId}": {
+      "schema": { "$ref": "#/entities/HostQris" },
+      "description": "Personal host QRIS settings"
+    },
+    "/payment_requests/{requestId}": {
+      "schema": { "$ref": "#/entities/PaymentRequest" },
+      "description": "QRIS payment proof submissions"
+    },
+    "/premium_plans/{planId}": {
+      "schema": { "$ref": "#/entities/PremiumPlan" },
+      "description": "Premium plans managed by admin"
+    },
+    "/premium_subscriptions/{subId}": {
+      "schema": { "$ref": "#/entities/PremiumSubscription" },
+      "description": "User Premium subscriptions"
+    },
+    "/admin_settings/{settingId}": {
+      "schema": { "$ref": "#/entities/AdminSettings" },
+      "description": "Global app configuration and official Admin QRIS"
+    },
+    "/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/Report" },
+      "description": "Abuse reports"
+    },
+    "/appeals/{appealId}": {
+      "schema": { "$ref": "#/entities/Appeal" },
+      "description": "Ban appeals and recovery requests"
+    },
+    "/device_restrictions/{deviceId}": {
+      "schema": { "$ref": "#/entities/DeviceRestriction" },
+      "description": "Device restriction records"
+    },
+    "/notifications/{notifId}": {
+      "schema": { "$ref": "#/entities/NotificationItem" },
+      "description": "Inbox notifications"
+    },
+    "/audit_logs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Immutable admin audit trail"
+    }
+  }
+}

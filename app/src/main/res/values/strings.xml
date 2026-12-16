@@ -1,0 +1,16 @@
+<resources>
+    <string name="app_name">Lasak Chat</string>
+    <string name="brand_title">LASAK CHAT</string>
+    <string name="brand_tagline">Live Streaming Sosial &amp; Chat Real-Time</string>
+    <string name="nav_home">HOME</string>
+    <string name="nav_explore">EXPLORE</string>
+    <string name="nav_live">LIVE</string>
+    <string name="nav_inbox">INBOX</string>
+    <string name="nav_profile">PROFILE</string>
+    <string name="sign_in_google">Masuk dengan Google</string>
+    <string name="btn_start_live">MULAI LIVE</string>
+    <string name="btn_end_live">Akhiri Live</string>
+    <string name="help_center_title">PUSAT BANTUAN</string>
+    <string name="logout_label">Keluar Akun</string>
+    <string name="error_generic">Terjadi kesalahan. Silakan coba lagi.</string>
+</resources>
